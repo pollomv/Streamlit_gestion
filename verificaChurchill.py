@@ -110,7 +110,6 @@ def scrapChurchill():
     if RUTA_DATOS.exists():
         with open(RUTA_DATOS,"r",encoding="utf-8") as archivo:
                 datos_viejos = json.load(archivo) # Cuando leés el archivo con json.load(archivo), Python agarra el JSON y lo transforma a un objeto nativo de Python.
-                st.write("PRECIOS QUE ESTÁ LEYENDO:", datos_viejos)
     else:
         # Si NO existe (es la primera vez), arrancamos con un diccionario vacío
         datos_viejos = {}
