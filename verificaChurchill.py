@@ -110,6 +110,7 @@ def scrapChurchill():
     if RUTA_DATOS.exists():
         with open(RUTA_DATOS,"r",encoding="utf-8") as archivo:
                 datos_viejos = json.load(archivo) # Cuando leés el archivo con json.load(archivo), Python agarra el JSON y lo transforma a un objeto nativo de Python.
+                st.write("PRECIOS QUE ESTÁ LEYENDO:", datos_viejos)
     else:
         # Si NO existe (es la primera vez), arrancamos con un diccionario vacío
         datos_viejos = {}
@@ -171,7 +172,6 @@ def guarda_datos_churchill():
                     # ¿En qué archivo físico lo querés meter? (archivo)
                 #mostrar_info("nuevos datos guardados","verde")
                 st.success("nuevos datos guardados")
-                st.write("Archivo donde se guardaron los datos:", RUTA_DATOS.resolve())
                 st.toast("✅ Datos guardados con exito")
                 print("nuevos datos guardados")
                 st.session_state.pop("hubo_modificaciones", None)
