@@ -171,6 +171,7 @@ def guarda_datos_churchill():
                     # ¿En qué archivo físico lo querés meter? (archivo)
                 #mostrar_info("nuevos datos guardados","verde")
                 st.success("nuevos datos guardados")
+                st.write("Archivo donde se guardaron los datos:", RUTA_DATOS.resolve())
                 st.toast("✅ Datos guardados con exito")
                 print("nuevos datos guardados")
                 st.session_state.pop("hubo_modificaciones", None)
