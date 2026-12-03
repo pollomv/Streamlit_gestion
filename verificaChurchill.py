@@ -177,4 +177,4 @@ def guarda_datos_churchill():
                 st.session_state.pop("hubo_modificaciones", None)
                 with open(RUTA_DATOS, "r", encoding="utf-8") as archivo:
                     comprobacion = json.load(archivo)
-                    st.write("DATOS REALMENTE GUARDADOS:", comprobacion)
+                st.write("DATOS REALMENTE GUARDADOS:", comprobacion)
