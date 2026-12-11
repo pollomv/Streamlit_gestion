@@ -174,8 +174,9 @@ def guarda_datos_churchill():
                 st.success("nuevos datos guardados")
                 st.toast("✅ Datos guardados con exito")
                 print("nuevos datos guardados")
-                st.session_state.pop("hubo_modificaciones", None)
+                
                 g = Github(st.secrets["GITHUB_TOKEN"])
                 repo = g.get_repo("pollomv/streamlit_gestion")
                 archivo_git = repo.get_contents("data/datos_guardados_Churchill.json")
                 repo.update_file(archivo_git.path, "Actualiza precios Churchill", json.dumps(st.session_state["hubo_modificaciones"], indent=2, ensure_ascii=False), archivo_git.sha)
+                st.session_state.pop("hubo_modificaciones", None)
