@@ -7,6 +7,7 @@ import streamlit as st
 from selenium.common.exceptions import NoSuchElementException # para los errores de selenium en except
 import pandas as pd
 from pathlib import Path
+from github import Github
 
 RUTA_DATOS = Path(__file__).resolve().parent / "data" / "precios_Cienfuegos_guardados.json" # crea ruta absoluta
 
@@ -247,7 +248,11 @@ def guarda_datos_Cienfuegos():
             with open(RUTA_DATOS, "w",encoding="utf-8") as archivo: # open(...):orden para abrir un archivo. Si el archivo no existe lo crea automáticamente. Si ya existe, lo pisa y lo reemplaza por uno nuevo.
                 json.dump( st.session_state["hubo_modificaciones"], archivo,indent=2,ensure_ascii=False)
                 
-
+            g = Github(st.secrets["GITHUB_TOKEN"])
+            repo = g.get_repo("pollomv/streamlit_gestion")
+            archivo_git = repo.get_contents("data/precios_Cienfuegos_guardados.json")
+            repo.update_file(archivo_git.path, "Actualiza precios Cienfuegos", json.dumps(st.session_state["hubo_modificaciones"], indent=2, ensure_ascii=False), archivo_git.sha)
+            
             aviso.empty() 
             st.success("✅ nuevos datos guardados")   
             st.session_state.pop("hubo_modificaciones", None)
